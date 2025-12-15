@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Сцена */
+.scene {
+  position: relative;
+  width: 800px;
+  height: 400px;
+  overflow: hidden;
+  background: linear-gradient(#6ec6ff, #cfefff);
+  animation: sky 10s infinite alternate;
+}
+
+/* Анімація неба */
+@keyframes sky {
+  0% { background: linear-gradient(#6ec6ff, #cfefff); }
+  100% { background: linear-gradient(#ffcc80, #ffe0b2); }
+}
+
+/* Хмари */
+.clouds {
+  position: absolute;
+  top: 40px;
+  width: 200%;
+  height: 1200px;
+  background: url("images/hmara.png") repeat-x;
+  animation: cloudsMove 2s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes cloudsMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Земля */
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 80px;
+  background: #4caf50;
+}
+
+/* Pikachu */
+.pikachu {
+  position: absolute;
+  bottom: 30px;
+  left: 50px;
+  width: 96px;
+  height: 96px;
+  background: url("images/pikachu-sprite.png") 0 0 no-repeat;
+  animation:
+    run 0.1s steps(1) infinite,
+    move 9s linear infinite;
+}
+
+/* Анімація кроків (sprite sheet) */
+@keyframes run {
+  from { background-position: 0 0; }
+  to { background-position: -384px 0; }
+}
+
+/* Переміщення по сцені */
+@keyframes move {
+  0% { transform: translateX(-120px); }
+  100% { transform: translateX(850px); }
+}
